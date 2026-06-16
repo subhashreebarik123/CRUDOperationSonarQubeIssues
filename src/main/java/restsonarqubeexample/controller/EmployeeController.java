@@ -42,8 +42,6 @@ import java.util.List;
     public String deleteEmployee(@PathVariable Long id) { ////  ISSUE 2 : Bad  rest response (String instead of response entity)
         service.deleteEmployee(id);
         return "Employee Deleted Successfully";
-    }
-
-}
+    }}
 
 
