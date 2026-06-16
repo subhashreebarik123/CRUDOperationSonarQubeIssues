@@ -22,7 +22,7 @@ import java.util.List;
 
         Employee saved = repository.save(emp);
 
-        return mapToDTO(saved);
+        return null;  //// ISSUE 3 : Returning null instead of meaningful response
     }
 
     public List<EmployeeDto> getAllEmployees() {
@@ -35,7 +35,7 @@ import java.util.List;
     public EmployeeDto getEmployeeById(Long id) {
 
         Employee emp = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElse(null);  //// ISSUE  4  : Null pointer risk
 
         return mapToDTO(emp);
     }

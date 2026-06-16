@@ -18,6 +18,7 @@ import java.util.List;
 
     @PostMapping
     public EmployeeDto saveEmployee(@RequestBody EmployeeDto dto) {
+        System.out.println("Employee created");   ////  ISSUE 1: System.out.println instead of logger
         return service.saveEmployee(dto);
     }
 
@@ -38,10 +39,11 @@ import java.util.List;
     }
 
     @DeleteMapping("/{id}")
-    public String deleteEmployee(@PathVariable Long id) {
+    public String deleteEmployee(@PathVariable Long id) { ////  ISSUE 2 : Bad  rest response (String instead of response entity)
         service.deleteEmployee(id);
         return "Employee Deleted Successfully";
     }
+
 }
 
 
