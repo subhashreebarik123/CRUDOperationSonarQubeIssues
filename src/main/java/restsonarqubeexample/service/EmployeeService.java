@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-    public class EmployeeService {
+public class EmployeeService {
 
     private final EmployeeRepository repository;
 
@@ -20,10 +20,9 @@ import java.util.List;
         Employee emp = new Employee();
         emp.setName(dto.getName());
         emp.setDepartment(dto.getDepartment());
-
         Employee saved = repository.save(emp);
 
-       return mapToDTO(saved);
+        return null;  //// ISSUE 3 : Returning null instead of meaningful response
     }
 
     public List<EmployeeDto> getAllEmployees() {
@@ -36,7 +35,7 @@ import java.util.List;
     public EmployeeDto getEmployeeById(Long id) {
 
         Employee emp = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
+                .orElse(null);  //// ISSUE  4  : Null pointer risk
 
         return mapToDTO(emp);
     }
@@ -63,4 +62,5 @@ import java.util.List;
                 emp.getDepartment()
         );
     }
-    }
+}
+

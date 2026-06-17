@@ -8,7 +8,6 @@ public class EmployeeMapper {
     private EmployeeMapper() {
     }
 
-
     public static EmployeeDto toDTO(Employee e) {
             return new EmployeeDto(e.getId(), e.getName(), e.getDepartment());
         }
