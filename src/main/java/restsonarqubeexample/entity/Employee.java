@@ -13,7 +13,7 @@ import jakarta.persistence.Id;
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
 
-        private String name;  ////  ISSUE 6 : Missing validation (@NotBlank)
+        private String name;
 
         private String department;
 
@@ -30,7 +30,7 @@ import jakarta.persistence.Id;
             return id;
         }
 
-        public void setId(Long id) {  ////  ISSUE 7 : ID setter should not exist
+        public void setId(Long id) {
             this.id = id;
         }
 
@@ -50,8 +50,4 @@ import jakarta.persistence.Id;
             this.department = department;
         }
 
-    @Override
-    public String toString() {
-        return "Employee{" + name + "}";
-    } //// ISSUE 8 : Incomplete toString (missing fields)
     }

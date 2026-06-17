@@ -5,6 +5,7 @@ import restsonarqubeexample.entity.Employee;
 import restsonarqubeexample.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
+
 @Service
     public class EmployeeService {
 
@@ -22,7 +23,7 @@ import java.util.List;
 
         Employee saved = repository.save(emp);
 
-        return null;  //// ISSUE 3 : Returning null instead of meaningful response
+       return mapToDTO(saved);
     }
 
     public List<EmployeeDto> getAllEmployees() {
@@ -35,7 +36,7 @@ import java.util.List;
     public EmployeeDto getEmployeeById(Long id) {
 
         Employee emp = repository.findById(id)
-                .orElse(null);  //// ISSUE  4  : Null pointer risk
+                .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
 
         return mapToDTO(emp);
     }
